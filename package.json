@@ -1,0 +1,50 @@
+{
+  "name": "claude-duo",
+  "productName": "Claude Duo",
+  "version": "1.0.0",
+  "description": "Buka claude.ai dengan beberapa profil, masing-masing dengan login sendiri.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.claudeduo.app",
+    "productName": "Claude Duo",
+    "files": [
+      "src/**/*",
+      "ui/**/*",
+      "app-icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "app-icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "portable": {
+      "artifactName": "Claude-Duo-Portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.1"
+  }
+}

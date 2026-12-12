@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>Claude Duo — API + MCP</title>
+  <link rel="stylesheet" href="api.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <button id="new-chat" class="primary wide">+ Chat baru</button>
+    <ul id="chat-list" aria-label="Riwayat chat"></ul>
+    <div class="side-foot">
+      <button id="mcp-btn" class="ghost wide" title="Server MCP"><span id="mcp-dot" class="dot"></span> <span id="mcp-label">MCP</span></button>
+      <button id="settings-btn" class="ghost wide">⚙ Pengaturan</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="messages" aria-live="polite"></section>
+    <div id="empty" class="empty">
+      <h1>Claude via API + MCP</h1>
+      <p>Chat memakai API key kamu (bayar per pemakaian). Tool dari server MCP selalu minta izin sebelum dijalankan.</p>
+    </div>
+
+    <form id="composer">
+      <div id="attachments"></div>
+      <textarea id="input" rows="1" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)"></textarea>
+      <div class="row">
+        <button type="button" id="attach-btn" class="ghost icon" title="Lampirkan file (gambar, PDF, teks)">📎</button>
+        <input type="file" id="file-input" multiple hidden />
+        <select id="model" aria-label="Model"></select>
+        <select id="effort" aria-label="Effort" title="Effort: seberapa dalam Claude berpikir"></select>
+        <span id="usage" class="muted"></span>
+        <span class="spacer"></span>
+        <button type="submit" id="send-btn" class="primary">Kirim</button>
+        <button type="button" id="stop-btn" class="danger" hidden>Stop</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="settings-dlg">
+    <form method="dialog" id="settings-form">
+      <h2>Pengaturan</h2>
+      <label>Anthropic API key
+        <input type="password" id="key-input" placeholder="sk-ant-… (kosongkan untuk tidak mengubah)" autocomplete="off" />
+      </label>
+      <p class="muted small" id="key-status"></p>
+      <p class="small"><a href="#" id="console-link">Buat API key di console.anthropic.com</a>. Key disimpan terenkripsi di komputer ini.</p>
+      <label>System prompt (opsional)
+        <textarea id="system-input" rows="5" placeholder="Instruksi tetap untuk Claude di semua chat"></textarea>
+      </label>
+      <div class="row end">
+        <button type="button" id="key-clear" class="ghost">Hapus key</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="ghost">Batal</button>
+        <button value="save" class="primary" id="settings-save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="mcp-dlg">
+    <form method="dialog">
+      <h2>Server MCP</h2>
+      <p class="muted small">Atur di <code>mcp.json</code>. Formatnya sama dengan <code>claude_desktop_config.json</code> milik Claude Desktop. Nama yang diawali <code>_</code> tidak dijalankan.</p>
+      <ul id="mcp-list"></ul>
+      <div class="row end">
+        <button type="button" id="mcp-open" class="ghost">Edit mcp.json</button>
+        <button type="button" id="mcp-reload" class="ghost">Muat ulang</button>
+        <span class="spacer"></span>
+        <button value="close" class="primary">Tutup</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="api.js"></script>
+</body>
+</html>

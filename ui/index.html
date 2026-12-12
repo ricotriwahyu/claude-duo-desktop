@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Claude Duo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav id="bar">
+    <button id="api-tab" class="tab api" role="tab" title="Claude lewat API key + server MCP (Ctrl+0)"><span class="label">⚡ API + MCP</span></button>
+    <span class="sep" aria-hidden="true"></span>
+    <div id="tabs" role="tablist" aria-label="Profil"></div>
+    <form id="add-form" hidden>
+      <input id="add-input" placeholder="Nama profil" maxlength="40" autocomplete="off" />
+    </form>
+    <button id="add-btn" class="icon" title="Tambah profil" aria-label="Tambah profil">+</button>
+    <span class="spacer"></span>
+    <button id="reload-btn" class="icon" title="Muat ulang (Ctrl+R)" aria-label="Muat ulang">⟳</button>
+  </nav>
+
+  <main id="welcome" hidden>
+    <h1>Claude Duo</h1>
+    <p>Satu jendela, beberapa akun claude.ai. Tiap profil punya login sendiri yang tersimpan.</p>
+    <form id="first-form">
+      <input id="first-input" placeholder="Nama profil pertama (mis. Kerja)" maxlength="40" autocomplete="off" />
+      <button type="submit" class="primary">Buat profil</button>
+    </form>
+    <ul class="tips">
+      <li><kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd> pindah profil, <kbd>Ctrl</kbd>+<kbd>Tab</kbd> profil berikutnya</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> munculkan atau sembunyikan jendela</li>
+      <li>Klik dua kali tab untuk ganti nama, klik kanan tab untuk hapus</li>
+    </ul>
+  </main>
+
+  <p id="error" role="alert" hidden></p>
+  <script src="app.js"></script>
+</body>
+</html>
