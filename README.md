@@ -65,7 +65,7 @@
 
 ## Instalasi
 
-Unduh dari halaman **Releases**:
+Unduh dari halaman [**Releases**](https://github.com/ricotriwahyu/claude-duo-desktop/releases/latest):
 
 - `Claude Duo Setup 1.0.0.exe`: installer
 - `Claude-Duo-Portable-1.0.0.exe`: langsung jalan tanpa install
@@ -136,7 +136,7 @@ dan ke server MCP yang kamu pasang sendiri.
 Kebutuhan: Node.js 20 atau yang lebih baru.
 
 ```powershell
-git clone https://github.com/<username>/claude-duo-desktop.git
+git clone https://github.com/ricotriwahyu/claude-duo-desktop.git
 cd claude-duo-desktop
 npm install
 npm start        # jalankan dalam mode pengembangan
